@@ -2,192 +2,834 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Retune: a preset-first guitar tuner for iOS</title>
-<meta name="description" content="A guitar tuner organized around the tunings you use: Standard, Drop D, Esus2, DADGAD and more. Select a preset, play a string, tune to the target.">
-<meta property="og:title" content="Retune: a preset-first guitar tuner">
-<meta property="og:description" content="Your alternate tunings as presets. Select one, play a string, tune to the target. Free on the App Store.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Retune 2 — a tuner built around your tunings, for iOS</title>
+<meta name="description" content="Retune is an iOS tuner organized around the tunings you play. Nine guitar tunings built in, plus custom tunings for guitar, bass and ukulele. Play a string, it finds the target and guides it into tune. On device, no account, works offline.">
+<link rel="canonical" href="https://tryretune.com/">
+
+<!-- Open Graph / social -->
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Retune">
+<meta property="og:title" content="Retune 2 — a tuner built around your tunings">
+<meta property="og:description" content="Your instruments. Your tunings. Ready when you are. A focused iOS tuner for guitar, bass and ukulele, with custom tunings you can save. On device, no account, offline.">
+<meta property="og:url" content="https://tryretune.com/">
+<meta property="og:image" content="https://tryretune.com/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Retune app icon: a green tuning-meter needle on a dark background.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Retune 2 — a tuner built around your tunings">
+<meta name="twitter:description" content="A focused iOS tuner for guitar, bass and ukulele. Built-in and custom tunings, cents-accurate, on device, offline.">
+<meta name="twitter:image" content="https://tryretune.com/assets/og.png">
+
+<meta name="theme-color" content="#0a0a0b" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fbfbf9" media="(prefers-color-scheme: light)">
 <meta name="apple-itunes-app" content="app-id=6789782801">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Retune",
+  "operatingSystem": "iOS",
+  "applicationCategory": "MusicApplication",
+  "description": "A tuner organized around the tunings you play. Built-in and custom tunings for guitar, bass and ukulele, cents-accurate, on device and offline.",
+  "url": "https://tryretune.com/",
+  "downloadUrl": "https://apps.apple.com/us/app/retune-guitar-tuner/id6789782801",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+
+<!--
+  ============================================================================
+  LAUNCH STATE — single source of truth.
+  Retune 2 is not on the App Store yet, so this is set to false. When Retune 2
+  ships, change the ONE value below to true. Everything else (eyebrow copy,
+  "coming soon" notes, CTA labels) reacts automatically. No other edits needed.
+  ============================================================================
+-->
+<script>
+  var RETUNE = {
+    V2_LIVE: false,
+    APP_STORE_URL: "https://apps.apple.com/us/app/retune-guitar-tuner/id6789782801"
+  };
+  document.documentElement.dataset.v2live = RETUNE.V2_LIVE ? "true" : "false";
+</script>
+
 <style>
   :root{
-    --bg:#0b0b0c; --panel:#141416; --panel-2:#1b1b1e;
-    --text:#ededee; --muted:#8b8b92; --line:#28282d;
-    --accent:#3ecf8e; --flat:#5b8def; --sharp:#e0913f;
-    --maxw:940px;
-    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    /* Dark is the product's native environment (the app is black + green). */
+    --bg:#0a0a0b; --bg-soft:#0f0f11; --surface:#141416; --surface-2:#1a1a1d;
+    --text:#f3f3f4; --muted:#9a9aa2; --faint:#68686f;
+    --line:#242428; --line-strong:#31313708; --line-2:#2e2e33;
+    --accent:#3ddc97; --accent-soft:#123024; --accent-ink:#04160d;
+    --off:#e8a34a; --off-soft:#2a2113;
+    --device:#000000;
+    --maxw:1080px; --readw:640px;
+    --r-sm:8px; --r:14px; --r-lg:22px;
+    --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
     --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
+    --ease:cubic-bezier(.22,.61,.36,1);
   }
   @media (prefers-color-scheme: light){
     :root{
-      --bg:#fbfbfa; --panel:#ffffff; --panel-2:#f3f3f1;
-      --text:#161619; --muted:#6a6a70; --line:#e4e4e0; --accent:#0f9d63;
+      --bg:#fbfbf9; --bg-soft:#f6f6f3; --surface:#ffffff; --surface-2:#f4f4f1;
+      --text:#141416; --muted:#5c5c63; --faint:#8c8c92;
+      --line:#e7e7e2; --line-2:#dcdcd6;
+      --accent:#0e9d63; --accent-soft:#e4f6ec; --accent-ink:#ffffff;
+      --off:#b5701f; --off-soft:#f6ecdb;
+      --device:#000000;
     }
   }
+
   *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
+  html{scroll-behavior:smooth; -webkit-text-size-adjust:100%}
   body{margin:0; background:var(--bg); color:var(--text); font-family:var(--sans);
-    line-height:1.55; -webkit-font-smoothing:antialiased; font-size:16px}
-  a{color:inherit}
+    line-height:1.55; font-size:16.5px; -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility; overflow-x:hidden}
+  a{color:inherit; text-decoration:none}
+  img{max-width:100%; display:block}
+  h1,h2,h3{margin:0; letter-spacing:-.022em; font-weight:700}
+  p{margin:0}
+  ::selection{background:var(--accent); color:var(--accent-ink)}
+  :focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:3px}
+
   .wrap{max-width:var(--maxw); margin:0 auto; padding:0 24px}
+  @media (max-width:520px){ .wrap{padding:0 18px} }
 
-  .eyebrow{font-family:var(--mono); font-size:12.5px; letter-spacing:.08em;
-    text-transform:uppercase; color:var(--muted); display:flex; align-items:center; gap:9px}
-  .eyebrow::before{content:""; width:7px; height:7px; background:var(--accent); display:inline-block}
+  /* launch-state visibility */
+  html[data-v2live="false"] .live-only{display:none !important}
+  html[data-v2live="true"] .pre-only{display:none !important}
 
-  /* HERO: left aligned, asymmetric */
-  header{border-bottom:1px solid var(--line)}
-  .hero{padding:70px 0 56px; display:grid; grid-template-columns:1.15fr .85fr; gap:48px; align-items:center}
-  @media (max-width:760px){.hero{grid-template-columns:1fr; gap:36px; padding:48px 0 44px}}
-  h1{font-size:clamp(32px,5.4vw,52px); line-height:1.06; letter-spacing:-.025em;
-    font-weight:750; margin:18px 0 0; max-width:15ch}
-  .sub{color:var(--muted); font-size:clamp(16px,2vw,18px); margin:20px 0 0; max-width:46ch}
-  .cta{display:flex; gap:12px; flex-wrap:wrap; margin-top:30px}
-  .btn{font-family:var(--sans); font-weight:600; font-size:14.5px; text-decoration:none;
-    padding:11px 18px; border-radius:2px; border:1px solid var(--line); background:transparent;
-    color:var(--text); transition:border-color .12s, background .12s}
-  .btn.primary{background:var(--accent); border-color:var(--accent); color:#04150d}
-  @media (prefers-color-scheme: light){.btn.primary{color:#fff}}
-  .btn:not(.primary):hover{border-color:var(--text)}
+  .eyebrow{font-family:var(--mono); font-size:12px; letter-spacing:.1em;
+    text-transform:uppercase; color:var(--muted); display:inline-flex; align-items:center; gap:9px}
+  .eyebrow .dot{width:7px; height:7px; border-radius:50%; background:var(--accent);
+    box-shadow:0 0 0 4px var(--accent-soft)}
+  .mono{font-family:var(--mono)}
 
-  /* App Store badge: official artwork, do not restyle. 44px tall (min 40px);
-     surrounding whitespace and the 12px flex gap exceed the required
-     quarter-height (11px) clear space */
-  .store-badge{display:inline-block; line-height:0}
-  .store-badge img{display:block; height:44px; width:auto}
-  .cta{align-items:center}
+  /* ---------- Buttons / App Store badge ---------- */
+  .store-badge{display:inline-flex; line-height:0}
+  .store-badge img{height:52px; width:auto}
+  .btn{display:inline-flex; align-items:center; gap:8px; font-weight:590; font-size:15px;
+    padding:12px 18px; border-radius:999px; border:1px solid var(--line-2); background:transparent;
+    color:var(--text); transition:border-color .15s var(--ease), background .15s var(--ease); cursor:pointer}
+  .btn:hover{border-color:var(--text)}
+  .btn-ghost{color:var(--muted); border:none; padding:12px 4px}
+  .btn-ghost:hover{color:var(--text)}
 
-  /* METER: rectangular, technical */
-  .meter{border:1px solid var(--line); background:var(--panel); border-radius:2px; padding:22px}
-  .meter .row{display:flex; align-items:baseline; justify-content:space-between}
-  .meter .note{font-family:var(--sans); font-size:44px; font-weight:750; letter-spacing:-.02em; line-height:1}
-  .meter .note b{color:var(--muted); font-weight:600; font-size:20px; margin-left:2px}
-  .meter .readout{font-family:var(--mono); font-size:12.5px; color:var(--accent)}
-  .track{position:relative; height:44px; margin-top:18px; border:1px solid var(--line); background:var(--panel-2); border-radius:2px; overflow:hidden}
-  .track .tick{position:absolute; top:0; bottom:0; width:1px; background:var(--line)}
-  .track .mid{background:var(--muted); opacity:.55}
-  .track .needle{position:absolute; top:0; bottom:0; width:2px; background:var(--accent);
-    animation:settle 5s ease-in-out infinite}
-  @keyframes settle{0%{left:24%;background:var(--flat)}22%{left:73%;background:var(--sharp)}
-    52%{left:41%;background:var(--sharp)}80%,100%{left:50%;background:var(--accent)}}
-  .track .scale{position:absolute; inset:auto 8px 5px; display:flex; justify-content:space-between;
-    font-family:var(--mono); font-size:10.5px; color:var(--muted)}
+  /* ---------- Header ---------- */
+  .site-head{position:sticky; top:0; z-index:50; background:color-mix(in srgb, var(--bg) 82%, transparent);
+    backdrop-filter:saturate(1.4) blur(14px); -webkit-backdrop-filter:saturate(1.4) blur(14px);
+    border-bottom:1px solid var(--line)}
+  .site-head .row{display:flex; align-items:center; justify-content:space-between; height:62px; gap:20px}
+  .brand{display:inline-flex; align-items:center; gap:10px; font-weight:650; letter-spacing:-.02em; font-size:18px}
+  .brand img{width:26px; height:26px; border-radius:7px}
+  .nav{display:flex; align-items:center; gap:26px}
+  .nav a{color:var(--muted); font-size:14.5px; transition:color .15s var(--ease)}
+  .nav a:hover{color:var(--text)}
+  .nav a.head-cta{font-weight:600; font-size:14px; padding:9px 16px; border-radius:999px;
+    background:var(--surface); color:var(--text); border:1px solid var(--line-2)}
+  .nav a.head-cta:hover{color:var(--text); border-color:var(--text); background:var(--surface-2)}
+  @media (max-width:720px){ .nav .nav-link{display:none} }
 
-  /* FEATURES: bordered list, monospace index, no icons */
-  section{padding:56px 0; border-bottom:1px solid var(--line)}
-  .sec-head{font-family:var(--mono); font-size:12.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin-bottom:26px}
-  .feats{display:grid; grid-template-columns:1fr 1fr; gap:0; border-top:1px solid var(--line); border-left:1px solid var(--line)}
-  @media (max-width:640px){.feats{grid-template-columns:1fr}}
-  .feat{padding:24px; border-right:1px solid var(--line); border-bottom:1px solid var(--line)}
-  .feat .idx{font-family:var(--mono); font-size:12px; color:var(--accent)}
-  .feat h3{font-size:17px; font-weight:650; margin:10px 0 7px; letter-spacing:-.01em}
-  .feat p{margin:0; color:var(--muted); font-size:14.5px}
+  /* ---------- Hero ---------- */
+  .hero{padding:72px 0 40px; display:grid; grid-template-columns:1.04fr .96fr; gap:56px; align-items:center}
+  @media (max-width:900px){ .hero{grid-template-columns:1fr; gap:34px; padding:44px 0 12px; text-align:left} }
+  h1{font-size:clamp(34px,6vw,60px); line-height:1.02; margin:20px 0 0; max-width:15ch; font-weight:720}
+  .hero .sub{color:var(--muted); font-size:clamp(16.5px,2.1vw,19px); margin:22px 0 0; max-width:44ch}
+  .hero .cta{display:flex; align-items:center; gap:16px; flex-wrap:wrap; margin-top:34px}
+  .trust{margin-top:22px; font-family:var(--mono); font-size:12.5px; color:var(--faint);
+    letter-spacing:.02em; display:flex; gap:8px 14px; flex-wrap:wrap; align-items:center}
+  .trust span{display:inline-flex; align-items:center; gap:7px}
+  .trust span::before{content:""; width:4px; height:4px; border-radius:50%; background:var(--accent); flex:none}
+  .coming{margin-top:16px; font-size:14px; color:var(--muted)}
+  .coming b{color:var(--text); font-weight:600}
 
-  /* TUNINGS: sharp, monospace data */
-  .tunings{display:grid; grid-template-columns:repeat(auto-fill,minmax(190px,1fr)); gap:0;
-    border-top:1px solid var(--line); border-left:1px solid var(--line)}
-  .tuning{padding:14px 16px; border-right:1px solid var(--line); border-bottom:1px solid var(--line)}
-  .tuning .n{font-size:14.5px; font-weight:600}
-  .tuning .v{font-family:var(--mono); font-size:12.5px; color:var(--muted); margin-top:3px; letter-spacing:.02em}
-  .note-line{color:var(--muted); font-size:14px; margin-top:20px}
+  /* Hero visual: two stacked device shots */
+  .hero-art{position:relative; justify-self:center; width:100%; max-width:440px}
+  .hero-art .glow{position:absolute; inset:-8% -6% -6% -6%; z-index:0;
+    background:radial-gradient(60% 55% at 62% 34%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 70%);
+    filter:blur(24px); opacity:.55}
+  .device{position:relative; border-radius:38px; background:var(--device); border:1px solid var(--line-2);
+    box-shadow:0 40px 80px -30px rgba(0,0,0,.7), 0 0 0 1px rgba(255,255,255,.02) inset; overflow:hidden}
+  .device img{width:100%; height:auto; display:block}
+  .device.front{width:70%; z-index:2; position:relative; margin-left:auto}
+  .device.back{position:absolute; width:60%; left:-2%; bottom:6%; z-index:1; opacity:.9;
+    transform:rotate(-4deg); transform-origin:bottom left}
+  @media (max-width:900px){ .hero-art{max-width:360px; margin-top:6px}
+    .device.front{width:74%} .device.back{width:60%; left:-4%} }
 
-  footer{padding:38px 0 56px; color:var(--muted); font-size:13.5px}
-  footer a{color:var(--accent); text-decoration:none}
-  footer .brand{font-weight:650; color:var(--text)}
+  /* ---------- Section shell ---------- */
+  section{padding:84px 0; border-top:1px solid var(--line)}
+  @media (max-width:720px){ section{padding:60px 0} }
+  .sec-label{font-family:var(--mono); font-size:12px; letter-spacing:.12em; text-transform:uppercase;
+    color:var(--accent); display:flex; align-items:center; gap:10px; margin-bottom:20px}
+  .sec-label .idx{color:var(--faint)}
+  .sec-head{font-size:clamp(25px,3.6vw,36px); line-height:1.1; max-width:20ch; font-weight:700}
+  .sec-sub{color:var(--muted); font-size:17px; margin-top:16px; max-width:52ch}
+  .lead-grid{display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:end}
+  @media (max-width:760px){ .lead-grid{grid-template-columns:1fr; gap:16px; align-items:start} }
+
+  /* ---------- Interactive selector (Choose. Play. Tune.) ---------- */
+  .selector{margin-top:40px; border:1px solid var(--line-2); border-radius:var(--r-lg);
+    background:linear-gradient(180deg, var(--surface), var(--bg-soft)); overflow:hidden}
+  .sel-grid{display:grid; grid-template-columns:1.1fr 1fr}
+  @media (max-width:800px){ .sel-grid{grid-template-columns:1fr} }
+  .sel-controls{padding:28px; border-right:1px solid var(--line)}
+  @media (max-width:800px){ .sel-controls{border-right:none; border-bottom:1px solid var(--line)} }
+  .sel-step{font-family:var(--mono); font-size:11.5px; letter-spacing:.1em; text-transform:uppercase;
+    color:var(--faint); margin:0 0 12px}
+  .sel-step b{color:var(--accent); font-weight:600}
+  .tabs{display:flex; flex-wrap:wrap; gap:8px}
+  .tab{font-size:14px; font-weight:560; padding:9px 14px; border-radius:999px; border:1px solid var(--line-2);
+    background:var(--surface); color:var(--muted); cursor:pointer; transition:all .15s var(--ease)}
+  .tab[aria-pressed="true"]{color:var(--accent-ink); background:var(--accent); border-color:var(--accent)}
+  .tab .sc{font-family:var(--mono); font-size:11px; opacity:.7; margin-left:6px}
+  .presets{display:flex; flex-wrap:wrap; gap:8px; margin-top:26px}
+  .preset{font-size:13.5px; font-weight:540; padding:8px 13px; border-radius:999px;
+    border:1px solid var(--line-2); background:transparent; color:var(--text); cursor:pointer;
+    transition:all .15s var(--ease)}
+  .preset:hover{border-color:var(--text)}
+  .preset[aria-pressed="true"]{background:var(--accent-soft); border-color:var(--accent); color:var(--text)}
+  .preset.locked{color:var(--faint); border-style:dashed}
+  .preset.locked::after{content:"Pro"; font-family:var(--mono); font-size:9.5px; letter-spacing:.06em;
+    margin-left:7px; padding:1px 5px; border-radius:4px; background:var(--surface-2); color:var(--muted)}
+
+  /* Device-styled tuner preview (mirrors the app) */
+  .sel-preview{background:var(--device); padding:26px 24px 30px; display:flex; flex-direction:column;
+    justify-content:center; min-height:340px; color:#f3f3f4}
+  .strings{display:flex; gap:7px; justify-content:center; flex-wrap:wrap}
+  .string{min-width:46px; text-align:center; font-weight:640; font-size:15px; padding:11px 8px;
+    border-radius:10px; background:#111; color:#f3f3f4; border:1px solid #222; cursor:pointer;
+    transition:all .15s var(--ease); font-variant-numeric:tabular-nums}
+  .string:hover{border-color:#3a3a3a}
+  .string[aria-pressed="true"]{border-color:var(--accent); color:var(--accent); background:#0d1a13}
+  .tuner-note{text-align:center; font-size:64px; font-weight:750; letter-spacing:-.03em; line-height:1;
+    margin:30px 0 22px; font-variant-numeric:tabular-nums; transition:color .3s var(--ease)}
+  .tuner-note.intune{color:var(--accent)}
+  .tuner-note sub{font-size:26px; font-weight:600; color:#8a8a92; vertical-align:baseline; margin-left:1px}
+  .meter{position:relative; height:52px; border-radius:12px; background:#0d0d0d; border:1px solid #1c1c1c;
+    display:flex; align-items:center; overflow:hidden}
+  .meter.intune{background:#0c1912; border-color:#16321f}
+  .meter .flatmark,.meter .sharpmark{position:absolute; font-size:15px; color:#5a5a60}
+  .meter .flatmark{left:10px} .meter .sharpmark{right:10px}
+  .meter .center-tick{position:absolute; left:50%; top:8px; bottom:8px; width:1px; background:#333; transform:translateX(-.5px)}
+  .meter .needle{position:absolute; top:7px; bottom:7px; width:3px; border-radius:2px; left:50%;
+    background:var(--accent); transform:translateX(-50%); transition:left .5s var(--ease), background .3s var(--ease)}
+  .meter .needle.off{background:var(--off)}
+  .readout{text-align:center; font-family:var(--mono); font-size:12.5px; margin-top:13px; color:#8a8a92;
+    letter-spacing:.02em; min-height:1em}
+  .readout.intune{color:var(--accent)}
+  .readout .chk{margin-right:5px}
+
+  /* ---------- Feature split blocks ---------- */
+  .split{display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:center}
+  .split.flip{direction:rtl} .split.flip>*{direction:ltr}
+  @media (max-width:820px){ .split{grid-template-columns:1fr; gap:30px} .split.flip{direction:ltr} }
+  .device-frame{justify-self:center; width:100%; max-width:300px; border-radius:34px; background:var(--device);
+    border:1px solid var(--line-2); overflow:hidden; box-shadow:0 30px 60px -28px rgba(0,0,0,.65)}
+  .device-frame img{width:100%; height:auto}
+
+  .kv{display:flex; gap:14px; margin-top:18px}
+  .kv .k{flex:none; width:26px; height:26px; border-radius:7px; background:var(--accent-soft); color:var(--accent);
+    display:grid; place-items:center; font-family:var(--mono); font-size:12px; font-weight:600; margin-top:2px}
+  .kv .t{font-weight:600; font-size:16px}
+  .kv .d{color:var(--muted); font-size:15px; margin-top:2px}
+
+  .pro-note{margin-top:26px; display:inline-flex; align-items:center; gap:10px; padding:10px 15px;
+    border:1px solid var(--line-2); border-radius:999px; font-size:13.5px; color:var(--muted); background:var(--surface)}
+  .pro-note b{color:var(--text); font-weight:600}
+  .pro-note .tag{font-family:var(--mono); font-size:10px; letter-spacing:.06em; padding:2px 7px; border-radius:5px;
+    background:var(--accent-soft); color:var(--accent); text-transform:uppercase}
+
+  /* ---------- Instruments ---------- */
+  .inst-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:14px; margin-top:36px}
+  @media (max-width:640px){ .inst-grid{grid-template-columns:1fr} }
+  .inst{border:1px solid var(--line-2); border-radius:var(--r); padding:22px 22px 20px; background:var(--surface)}
+  .inst .top{display:flex; align-items:baseline; justify-content:space-between; gap:12px}
+  .inst h3{font-size:18px}
+  .inst .sc{font-family:var(--mono); font-size:11.5px; color:var(--faint); letter-spacing:.04em; text-transform:uppercase}
+  .inst .notes{margin-top:14px; display:flex; gap:6px; flex-wrap:wrap}
+  .inst .n{font-family:var(--mono); font-size:13px; font-weight:520; padding:6px 9px; border-radius:8px;
+    background:var(--surface-2); color:var(--text); font-variant-numeric:tabular-nums}
+  .inst .cap{color:var(--muted); font-size:13.5px; margin-top:14px}
+
+  /* ---------- Built-in tuning library ---------- */
+  .lib{margin-top:36px; display:grid; gap:26px}
+  .lib-cat{display:grid; grid-template-columns:130px 1fr; gap:20px; align-items:start;
+    padding-top:22px; border-top:1px solid var(--line)}
+  .lib-cat:first-child{border-top:none; padding-top:0}
+  @media (max-width:600px){ .lib-cat{grid-template-columns:1fr; gap:12px} }
+  .lib-cat .cat-name{font-family:var(--mono); font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); padding-top:4px}
+  .lib-rows{display:grid; grid-template-columns:1fr 1fr; gap:10px 22px}
+  @media (max-width:560px){ .lib-rows{grid-template-columns:1fr} }
+  .lib-row{display:flex; align-items:baseline; justify-content:space-between; gap:16px; padding:9px 0;
+    border-bottom:1px solid var(--line)}
+  .lib-row .rn{font-weight:560; font-size:15px}
+  .lib-row .rv{font-family:var(--mono); font-size:13px; color:var(--muted); letter-spacing:.06em; white-space:nowrap}
+
+  /* ---------- Privacy strip ---------- */
+  .priv{display:grid; grid-template-columns:repeat(4,1fr); gap:0; margin-top:36px;
+    border:1px solid var(--line-2); border-radius:var(--r); overflow:hidden}
+  @media (max-width:720px){ .priv{grid-template-columns:1fr 1fr} }
+  @media (max-width:420px){ .priv{grid-template-columns:1fr} }
+  .priv .cell{padding:22px 20px; border-right:1px solid var(--line); border-bottom:1px solid var(--line)}
+  .priv .cell h3{font-size:15.5px; display:flex; align-items:center; gap:8px}
+  .priv .cell h3::before{content:""; width:8px; height:8px; border-radius:2px; background:var(--accent); flex:none}
+  .priv .cell p{color:var(--muted); font-size:13.5px; margin-top:8px}
+
+  /* ---------- What's new ---------- */
+  .whatsnew{display:grid; grid-template-columns:1.15fr .85fr; gap:48px; align-items:start}
+  @media (max-width:820px){ .whatsnew{grid-template-columns:1fr; gap:28px} }
+  .changelog{list-style:none; margin:8px 0 0; padding:0}
+  .changelog li{display:flex; gap:16px; padding:16px 0; border-top:1px solid var(--line)}
+  .changelog li:first-child{border-top:none}
+  .changelog .mark{flex:none; font-family:var(--mono); font-size:11px; color:var(--accent-ink); background:var(--accent);
+    padding:3px 8px; border-radius:6px; height:fit-content; margin-top:2px; letter-spacing:.03em}
+  .changelog .mark.free{background:var(--accent-soft); color:var(--accent)}
+  .changelog .ct{font-weight:600; font-size:16px}
+  .changelog .cd{color:var(--muted); font-size:14.5px; margin-top:3px}
+  .newshot{display:flex; gap:20px; align-items:center; margin-top:30px; padding-top:26px; border-top:1px solid var(--line)}
+  .newshot-cap{color:var(--muted); font-size:14.5px; max-width:26ch}
+  @media (max-width:820px){ .newshot{margin-top:24px} }
+
+  /* ---------- Final CTA ---------- */
+  .final{text-align:center; border-top:1px solid var(--line); padding:96px 0}
+  .final h2{font-size:clamp(28px,4.4vw,44px); max-width:16ch; margin:0 auto}
+  .final p{color:var(--muted); font-size:18px; margin:18px auto 0; max-width:40ch}
+  .final .cta{display:flex; justify-content:center; align-items:center; gap:16px; flex-wrap:wrap; margin-top:34px}
+  .final .trust{justify-content:center}
+
+  /* ---------- Footer ---------- */
+  footer{border-top:1px solid var(--line); padding:44px 0 60px; color:var(--muted); font-size:14px}
+  .foot-row{display:flex; justify-content:space-between; gap:24px; flex-wrap:wrap; align-items:flex-start}
+  .foot-links{display:flex; gap:10px 22px; flex-wrap:wrap}
+  .foot-links a{color:var(--muted); padding:6px 0} .foot-links a:hover{color:var(--text)}
+  .foot-legal{color:var(--faint); font-size:12.5px; margin-top:22px; max-width:60ch; line-height:1.5}
+  .foot-brand{display:inline-flex; align-items:center; gap:10px; color:var(--text); font-weight:600}
+  .foot-brand img{width:22px; height:22px; border-radius:6px}
+
+  /* ---------- Motion ---------- */
+  .reveal{opacity:0; transform:translateY(14px); transition:opacity .6s var(--ease), transform .6s var(--ease)}
+  .reveal.in{opacity:1; transform:none}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation-duration:.001ms !important; transition-duration:.001ms !important}
+    .reveal{opacity:1; transform:none}
+    .device.back{transform:none}
+  }
 </style>
 </head>
 <body>
 
-<header>
-  <div class="wrap">
-    <div class="hero">
-      <div>
-        <div class="eyebrow">iOS · free on the App Store</div>
-        <h1>A guitar tuner organized around the tunings you use.</h1>
-        <p class="sub">Standard, Drop&nbsp;D, Esus2, DADGAD and the rest live as presets.
-          Pick one, play a string, and the tuner tracks the target you're aiming for.</p>
-        <div class="cta">
-          <a class="store-badge" href="https://apps.apple.com/us/app/retune-guitar-tuner/id6789782801">
-            <img src="app-store-badge.svg" alt="Download on the App Store" height="44">
-          </a>
-          <a class="btn" href="#features">What it does</a>
-        </div>
-      </div>
-
-      <div class="meter" aria-hidden="true">
-        <div class="row">
-          <div class="note">E<b>2</b></div>
-          <div class="readout">−0.0 cents · locked</div>
-        </div>
-        <div class="track">
-          <div class="tick mid" style="left:50%"></div>
-          <div class="tick" style="left:25%"></div>
-          <div class="tick" style="left:75%"></div>
-          <div class="needle"></div>
-          <div class="scale"><span>flat</span><span>sharp</span></div>
-        </div>
-      </div>
-    </div>
+<!-- ============ HEADER ============ -->
+<header class="site-head">
+  <div class="wrap row">
+    <a class="brand" href="/" aria-label="Retune home">
+      <img src="assets/icon-180.png" alt="" width="26" height="26">
+      Retune
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a class="nav-link" href="#whats-new">What's new</a>
+      <a class="nav-link" href="#tuner">Features</a>
+      <a class="nav-link" href="#privacy">Privacy</a>
+      <a class="head-cta" href="#download" data-cta="header">Get Retune</a>
+    </nav>
   </div>
 </header>
 
-<section id="features">
+<main>
+<!-- ============ HERO ============ -->
+<section style="border-top:none" aria-labelledby="hero-h">
   <div class="wrap">
-    <div class="sec-head">What it does</div>
-    <div class="feats">
-      <div class="feat">
-        <div class="idx">01</div>
-        <h3>Tracks the string you're playing</h3>
-        <p>Play any string and the tuner locks to the nearest target in the preset, then holds
-          it steady while you adjust, with no jumping between notes as you get close.</p>
+    <div class="hero">
+      <div>
+        <span class="eyebrow"><span class="dot" aria-hidden="true"></span>
+          <span class="pre-only">Retune&nbsp;2 · Coming soon</span>
+          <span class="live-only">New · Retune&nbsp;2</span>
+        </span>
+        <h1 id="hero-h">Your instruments. Your tunings. Ready when you are.</h1>
+        <p class="sub">A tuner organized around the tuning you mean to play. Choose a built-in
+          tuning or create your own for guitar, bass and ukulele. Play a string and Retune finds
+          the target, then guides it cleanly into tune.</p>
+
+        <div class="cta" id="download">
+          <a class="store-badge" href="https://apps.apple.com/us/app/retune-guitar-tuner/id6789782801" data-cta="hero">
+            <img src="app-store-badge.svg" alt="Download Retune on the App Store" width="156" height="52">
+          </a>
+          <a class="btn btn-ghost" href="#choose">See how it works →</a>
+        </div>
+
+        <p class="coming pre-only">Retune&nbsp;2 is on the way. <b>The tuner is free on the App&nbsp;Store today</b>,
+          and this update lands as a free download for everyone.</p>
+
+        <div class="trust" role="list" aria-label="What Retune does not require">
+          <span role="listitem">No account</span>
+          <span role="listitem">No ads</span>
+          <span role="listitem">No tracking</span>
+          <span role="listitem">Works offline</span>
+        </div>
       </div>
-      <div class="feat">
-        <div class="idx">02</div>
-        <h3>Alternate tunings, already set up</h3>
-        <p>Nine tunings built in: standard, dropped, and open. Switch between them in a tap
-          instead of re-entering notes every time.</p>
-      </div>
-      <div class="feat">
-        <div class="idx">03</div>
-        <h3>Runs entirely on device</h3>
-        <p>No account, no network, no tracking. It opens straight to the tuner and works
-          anywhere, including offline.</p>
-      </div>
-      <div class="feat">
-        <div class="idx">04</div>
-        <h3>Reads in cents</h3>
-        <p>A cents meter plus a short haptic the moment a string lands in tune, within five
-          cents of the target.</p>
+
+      <div class="hero-art">
+        <div class="glow" aria-hidden="true"></div>
+        <div class="device back" aria-hidden="true">
+          <img src="assets/tunings.png" alt="" width="680" height="1477" loading="eager" fetchpriority="low">
+        </div>
+        <div class="device front">
+          <img src="assets/tuner-intune.png"
+            alt="The Retune tuner in Standard tuning. The G3 string is selected and reads in tune, with a green centered needle."
+            width="680" height="1477" loading="eager" fetchpriority="high">
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<section>
+<!-- ============ CHOOSE. PLAY. TUNE. (interactive) ============ -->
+<section id="choose" aria-labelledby="choose-h">
   <div class="wrap">
-    <div class="sec-head">Nine tunings included. Custom tunings planned</div>
-    <div class="tunings">
-      <div class="tuning"><div class="n">Standard</div><div class="v">E A D G B E</div></div>
-      <div class="tuning"><div class="n">Drop D</div><div class="v">D A D G B E</div></div>
-      <div class="tuning"><div class="n">Drop C</div><div class="v">C G C F A D</div></div>
-      <div class="tuning"><div class="n">Half-step down</div><div class="v">E♭ standard</div></div>
-      <div class="tuning"><div class="n">Whole-step down</div><div class="v">D standard</div></div>
-      <div class="tuning"><div class="n">Esus2 open</div><div class="v">E B E F♯ B E</div></div>
-      <div class="tuning"><div class="n">Open G</div><div class="v">D G D G B D</div></div>
-      <div class="tuning"><div class="n">Open D</div><div class="v">D A D F♯ A D</div></div>
-      <div class="tuning"><div class="n">DADGAD</div><div class="v">D A D G A D</div></div>
+    <div class="sec-label"><span class="idx">01</span> Choose. Play. Tune.</div>
+    <div class="lead-grid">
+      <h2 class="sec-head" id="choose-h">Start with the instrument and tuning, not a stray note.</h2>
+      <p class="sec-sub">Most tuners begin with whatever pitch they hear. Retune begins with your
+        choice: pick an instrument, pick a tuning, and it already knows the six (or four, or seven)
+        notes you are aiming for. Try it below.</p>
+    </div>
+
+    <div class="selector" id="selector">
+      <div class="sel-grid">
+        <div class="sel-controls">
+          <p class="sel-step" id="step1"><b>Step 1</b> &nbsp;Choose an instrument</p>
+          <div class="tabs" role="group" aria-labelledby="step1" id="instTabs"></div>
+
+          <p class="sel-step" id="step2" style="margin-top:26px"><b>Step 2</b> &nbsp;Choose a tuning</p>
+          <div class="presets" role="group" aria-labelledby="step2" id="presetList"></div>
+        </div>
+
+        <div class="sel-preview" aria-hidden="true">
+          <p class="sel-step" style="color:#68686f; text-align:center; margin-bottom:14px">
+            <b style="color:var(--accent)">Step 3</b>&nbsp; Tap a string</p>
+          <div class="strings" id="stringRow"></div>
+          <div class="tuner-note" id="tunerNote">G<sub>3</sub></div>
+          <div class="meter" id="meter">
+            <span class="flatmark">♭</span>
+            <span class="center-tick"></span>
+            <span class="needle" id="needle"></span>
+            <span class="sharpmark">♯</span>
+          </div>
+          <div class="readout" id="readout"><span class="chk">✓</span> In tune</div>
+        </div>
+      </div>
+    </div>
+    <p class="sec-sub" style="margin-top:20px; font-size:14.5px; color:var(--faint)">
+      A preview of the interface. In the app, the microphone does the listening: play a string and
+      the needle moves in real time.</p>
+  </div>
+</section>
+
+<!-- ============ CUSTOM TUNINGS ============ -->
+<section id="custom" aria-labelledby="custom-h">
+  <div class="wrap">
+    <div class="sec-label"><span class="idx">02</span> Custom tunings</div>
+    <div class="split flip">
+      <div class="device-frame">
+        <img src="assets/tunings.png"
+          alt="The Tunings screen showing My Tunings: a saved Open C tuning (C2 G2 C3 G3 C4 E4) and a Drop A tuning for 7-string guitar."
+          width="680" height="1477" loading="lazy">
+      </div>
+      <div>
+        <h2 class="sec-head" id="custom-h">Your tuning does not need to be on someone else's list.</h2>
+        <p class="sec-sub">If the tuning you play isn't built in, build it once and keep it. Pick the
+          instrument, set the target note for each string, name it, and it's there in the Tunings tab
+          from then on.</p>
+
+        <div class="kv"><div class="k">1</div><div><div class="t">Pick an instrument and string count</div>
+          <div class="d">Guitar (6 or 7-string), bass, or ukulele. The editor lays out the right number of strings.</div></div></div>
+        <div class="kv"><div class="k">2</div><div><div class="t">Set each string's target note</div>
+          <div class="d">Step any string up or down. Names update as you go, so you're setting notes, not numbers.</div></div></div>
+        <div class="kv"><div class="k">3</div><div><div class="t">Name it, save it, return in a tap</div>
+          <div class="d">Edit, duplicate, reorder or delete your tunings any time. Example — Baritone Open&nbsp;C:
+            <span class="mono" style="color:var(--text)">C G C G C E</span>.</div></div></div>
+
+        <div class="pro-note"><span class="tag">Retune Pro</span>
+          <span><b>Custom tunings</b> are part of a one-time unlock. No subscription.</span></div>
+      </div>
     </div>
   </div>
 </section>
 
+<!-- ============ MULTIPLE INSTRUMENTS ============ -->
+<section id="instruments" aria-labelledby="inst-h">
+  <div class="wrap">
+    <div class="sec-label"><span class="idx">03</span> More than guitar</div>
+    <div class="lead-grid">
+      <h2 class="sec-head" id="inst-h">One tuner for the instruments on the wall.</h2>
+      <p class="sec-sub">Retune 2 tunes four instruments through the same clean interface. Each starts
+        from its standard tuning; custom tunings extend any of them.</p>
+    </div>
+
+    <div class="inst-grid">
+      <div class="inst">
+        <div class="top"><h3>Guitar</h3><span class="sc">6-string</span></div>
+        <div class="notes"><span class="n">E2</span><span class="n">A2</span><span class="n">D3</span><span class="n">G3</span><span class="n">B3</span><span class="n">E4</span></div>
+        <p class="cap">Nine tunings built in, from Standard to DADGAD. Free.</p>
+      </div>
+      <div class="inst">
+        <div class="top"><h3>Guitar</h3><span class="sc">7-string</span></div>
+        <div class="notes"><span class="n">B1</span><span class="n">E2</span><span class="n">A2</span><span class="n">D3</span><span class="n">G3</span><span class="n">B3</span><span class="n">E4</span></div>
+        <p class="cap">Extended range for the low string, tuned as precisely as the rest.</p>
+      </div>
+      <div class="inst">
+        <div class="top"><h3>Bass</h3><span class="sc">4-string</span></div>
+        <div class="notes"><span class="n">E1</span><span class="n">A1</span><span class="n">D2</span><span class="n">G2</span></div>
+        <p class="cap">Low fundamentals tracked cleanly, down to E1.</p>
+      </div>
+      <div class="inst">
+        <div class="top"><h3>Ukulele</h3><span class="sc">4-string</span></div>
+        <div class="notes"><span class="n">G4</span><span class="n">C4</span><span class="n">E4</span><span class="n">A4</span></div>
+        <p class="cap">Standard gCEA tuning, with the high g string first.</p>
+      </div>
+    </div>
+    <div class="pro-note"><span class="tag">Retune Pro</span>
+      <span><b>Bass, ukulele and 7-string</b> are part of the one-time unlock. Guitar is free.</span></div>
+  </div>
+</section>
+
+<!-- ============ THE TUNER EXPERIENCE ============ -->
+<section id="tuner" aria-labelledby="tuner-h">
+  <div class="wrap">
+    <div class="sec-label"><span class="idx">04</span> The tuner</div>
+    <div class="split">
+      <div>
+        <h2 class="sec-head" id="tuner-h">It locks onto the string you mean, and holds it.</h2>
+        <p class="sec-sub">Because Retune knows the tuning, it knows the targets. Play any string and it
+          picks the nearest one in your tuning, then stays there while you turn the peg, instead of
+          flickering between notes as you close in.</p>
+
+        <div class="kv"><div class="k">♭♯</div><div><div class="t">Flat, approaching, in tune</div>
+          <div class="d">A clean cents meter shows how far sharp or flat you are. Center means within
+            five cents of the target.</div></div></div>
+        <div class="kv"><div class="k">✓</div><div><div class="t">A short haptic when it lands</div>
+          <div class="d">The moment a string reaches tune, a quiet buzz and a soft chime tell you,
+            so you can keep your eyes on the fretboard.</div></div></div>
+        <div class="kv"><div class="k">Hz</div><div><div class="t">Chromatic mode and A4 calibration</div>
+          <div class="d">Switch to a straight chromatic tuner any time, or set the reference from
+            415 to 466&nbsp;Hz to match an ensemble. Default is 440.</div></div></div>
+      </div>
+
+      <div class="device-frame">
+        <img src="assets/tuner-flat.png"
+          alt="The tuner in Drop D. The low D2 string is selected and reads 9 cents flat, with an orange needle just left of center."
+          width="680" height="1477" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRIVACY / OFFLINE ============ -->
+<section id="privacy" aria-labelledby="priv-h">
+  <div class="wrap">
+    <div class="sec-label"><span class="idx">05</span> Private, fast, offline</div>
+    <div class="lead-grid">
+      <h2 class="sec-head" id="priv-h">Open it and tune.</h2>
+      <p class="sec-sub">No sign-in, no setup, no connection. Retune analyzes the sound on your device
+        and opens straight to the tuner, so it works in a practice room, a green room, or a basement
+        with no signal.</p>
+    </div>
+    <div class="priv">
+      <div class="cell"><h3>On device</h3><p>Pitch is detected on your iPhone as you play. Audio is never
+        recorded, saved, or sent anywhere.</p></div>
+      <div class="cell"><h3>No account</h3><p>Nothing to create, nothing to sign into. The tuner is the
+        first thing you see.</p></div>
+      <div class="cell"><h3>No ads or tracking</h3><p>No advertising, no analytics SDKs, no third-party
+        trackers of any kind.</p></div>
+      <div class="cell"><h3>Works offline</h3><p>Everything runs without a network. Airplane mode makes
+        no difference to the tuner.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BUILT-IN TUNING LIBRARY ============ -->
+<section id="library" aria-labelledby="lib-h">
+  <div class="wrap">
+    <div class="sec-label"><span class="idx">06</span> Built-in tunings</div>
+    <div class="lead-grid">
+      <h2 class="sec-head" id="lib-h">Nine guitar tunings, ready before you ask.</h2>
+      <p class="sec-sub">The tunings alt-tuning players reach for most, set up and one tap away. Anything
+        else you play, you save as a custom tuning.</p>
+    </div>
+
+    <div class="lib">
+      <div class="lib-cat">
+        <div class="cat-name">Standard</div>
+        <div class="lib-rows">
+          <div class="lib-row"><span class="rn">Standard</span><span class="rv">E A D G B E</span></div>
+        </div>
+      </div>
+      <div class="lib-cat">
+        <div class="cat-name">Dropped</div>
+        <div class="lib-rows">
+          <div class="lib-row"><span class="rn">Drop D</span><span class="rv">D A D G B E</span></div>
+          <div class="lib-row"><span class="rn">Drop C</span><span class="rv">C G C F A D</span></div>
+        </div>
+      </div>
+      <div class="lib-cat">
+        <div class="cat-name">Down-tuned</div>
+        <div class="lib-rows">
+          <div class="lib-row"><span class="rn">Half-step down</span><span class="rv">E♭ A♭ D♭ G♭ B♭ E♭</span></div>
+          <div class="lib-row"><span class="rn">Whole-step down</span><span class="rv">D G C F A D</span></div>
+        </div>
+      </div>
+      <div class="lib-cat">
+        <div class="cat-name">Open &amp; modal</div>
+        <div class="lib-rows">
+          <div class="lib-row"><span class="rn">Open G</span><span class="rv">D G D G B D</span></div>
+          <div class="lib-row"><span class="rn">Open D</span><span class="rv">D A D F♯ A D</span></div>
+          <div class="lib-row"><span class="rn">Esus2 open</span><span class="rv">E B E F♯ B E</span></div>
+          <div class="lib-row"><span class="rn">DADGAD</span><span class="rv">D A D G A D</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHAT'S NEW ============ -->
+<section id="whats-new" aria-labelledby="new-h">
+  <div class="wrap">
+    <div class="sec-label"><span class="idx">07</span> What's new in Retune 2</div>
+    <div class="whatsnew">
+      <div>
+        <h2 class="sec-head" id="new-h">The preset tuner grew up.</h2>
+        <p class="sec-sub">Retune started as a guitar tuner built around presets. Version 2 keeps that
+          idea and opens it up: your own tunings, more instruments, and a metronome to practice
+          against, all in the same restrained interface.</p>
+        <div class="pro-note"><span class="tag">Retune Pro</span>
+          <span>Custom tunings, extra instruments and the metronome unlock together, once. <b>No
+            subscription.</b> The guitar tuner stays free.</span></div>
+
+        <div class="newshot">
+          <div class="device-frame" style="max-width:210px; margin:0">
+            <img src="assets/metronome.png"
+              alt="The Retune metronome at 120 BPM in 4/4, with a tempo slider, tap tempo, and a start button."
+              width="680" height="1477" loading="lazy">
+          </div>
+          <p class="newshot-cap">The new metronome: a steady audio-clock click, tap tempo, and time
+            signatures from 2/4 to 7/8.</p>
+        </div>
+      </div>
+      <ul class="changelog">
+        <li><span class="mark">Pro</span><div><div class="ct">Create and save custom tunings</div>
+          <div class="cd">Build your own, name them, and edit, duplicate or reorder them any time.</div></div></li>
+        <li><span class="mark">Pro</span><div><div class="ct">Tune bass, ukulele and 7-string</div>
+          <div class="cd">Three more instruments, each with its standard tuning and the same tracking.</div></div></li>
+        <li><span class="mark">Pro</span><div><div class="ct">A built-in metronome</div>
+          <div class="cd">A steady, audio-clock click with tap tempo and time signatures from 2/4 to 7/8.</div></div></li>
+        <li><span class="mark free">Free</span><div><div class="ct">A redesigned tuning experience</div>
+          <div class="cd">Clearer string targeting, a calmer meter, and a smoother move between tunings.</div></div></li>
+        <li><span class="mark free">Free</span><div><div class="ct">Chromatic mode and A4 calibration</div>
+          <div class="cd">A straight chromatic tuner when you want it, and a 415–466&nbsp;Hz reference.</div></div></li>
+        <li><span class="mark free">Free</span><div><div class="ct">Still private, still offline</div>
+          <div class="cd">On-device, no account, no tracking. Same as it ever was.</div></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FINAL CTA ============ -->
+<section class="final" aria-labelledby="final-h">
+  <div class="wrap">
+    <span class="eyebrow" style="justify-content:center"><span class="dot" aria-hidden="true"></span>
+      <span class="pre-only">Free on the App Store</span>
+      <span class="live-only">Retune&nbsp;2 · out now</span></span>
+    <h2 id="final-h" style="margin-top:18px">Tune your instrument, not just a note.</h2>
+    <p class="pre-only">Get the tuner free today. Retune&nbsp;2 arrives as a free update.</p>
+    <p class="live-only">Free on the App Store. Custom tunings, more instruments and the metronome
+      unlock once, with no subscription.</p>
+    <div class="cta">
+      <a class="store-badge" href="https://apps.apple.com/us/app/retune-guitar-tuner/id6789782801" data-cta="final">
+        <img src="app-store-badge.svg" alt="Download Retune on the App Store" width="156" height="52">
+      </a>
+    </div>
+    <div class="trust" style="margin-top:24px">
+      <span>No account</span><span>No ads</span><span>No tracking</span><span>Works offline</span>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============ FOOTER ============ -->
 <footer>
   <div class="wrap">
-    <span class="brand">Retune</span>. A preset-first guitar tuner for iOS.
-    Free on the <a href="https://apps.apple.com/us/app/retune-guitar-tuner/id6789782801">App&nbsp;Store</a>.<br>
-    Apple is a trademark of Apple Inc. App&nbsp;Store is a service mark of Apple Inc.
-    <a href="mailto:adamrasheed91@gmail.com">adamrasheed91@gmail.com</a>
+    <div class="foot-row">
+      <div>
+        <a class="foot-brand" href="/"><img src="assets/icon-180.png" alt="" width="22" height="22"> Retune</a>
+        <p style="color:var(--muted); font-size:14px; margin-top:10px; max-width:34ch">
+          A tuner built around your tunings. For iPhone.</p>
+      </div>
+      <nav class="foot-links" aria-label="Footer">
+        <a href="https://apps.apple.com/us/app/retune-guitar-tuner/id6789782801" data-cta="footer">App&nbsp;Store</a>
+        <a href="support.html">Support</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="mailto:adamrasheed91@gmail.com">Contact</a>
+      </nav>
+    </div>
+    <p class="foot-legal">
+      Retune is an independent project and is not affiliated with Apple&nbsp;Inc.
+      Apple, the Apple logo and iPhone are trademarks of Apple&nbsp;Inc. App&nbsp;Store is a service
+      mark of Apple&nbsp;Inc. &nbsp;·&nbsp; © 2026 Creatix,&nbsp;LLC.
+    </p>
   </div>
 </footer>
 
+<script>
+(function(){
+  "use strict";
+  var NAMES = ["C","C♯","D","D♯","E","F","F♯","G","G♯","A","A♯","B"];
+  function noteName(midi){ return NAMES[((midi%12)+12)%12] + (Math.floor(midi/12)-1); }
+  function parts(midi){ return { n: NAMES[((midi%12)+12)%12], o: Math.floor(midi/12)-1 }; }
+
+  // Confirmed from the app: BuiltInPresets.swift + InstrumentCatalog.swift.
+  var INSTRUMENTS = [
+    { id:"guitar6", label:"Guitar", sc:"6-string", tunings:[
+      {name:"Standard",        midis:[40,45,50,55,59,64]},
+      {name:"Drop D",          midis:[38,45,50,55,59,64]},
+      {name:"Drop C",          midis:[36,43,48,53,57,62]},
+      {name:"Half-step down",  midis:[39,44,49,54,58,63]},
+      {name:"Whole-step down", midis:[38,43,48,53,57,62]},
+      {name:"Open G",          midis:[38,43,50,55,59,62]},
+      {name:"Open D",          midis:[38,45,50,54,57,62]},
+      {name:"Esus2 open",      midis:[40,47,52,54,59,64]},
+      {name:"DADGAD",          midis:[38,45,50,55,57,62]}
+    ]},
+    { id:"guitar7", label:"7-String", sc:"7-string", tunings:[
+      {name:"7-string standard", midis:[35,40,45,50,55,59,64]}
+    ], pro:true },
+    { id:"bass4", label:"Bass", sc:"4-string", tunings:[
+      {name:"Standard", midis:[28,33,38,43]}
+    ], pro:true },
+    { id:"ukulele", label:"Ukulele", sc:"4-string", tunings:[
+      {name:"Standard (gCEA)", midis:[67,60,64,69]}
+    ], pro:true }
+  ];
+
+  var instTabs = document.getElementById("instTabs");
+  var presetList = document.getElementById("presetList");
+  var stringRow = document.getElementById("stringRow");
+  var tunerNote = document.getElementById("tunerNote");
+  var meter = document.getElementById("meter");
+  var needle = document.getElementById("needle");
+  var readout = document.getElementById("readout");
+  if(!instTabs) return;
+
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var state = { inst:0, preset:0, string:0 };
+  var settleTimer = null;
+
+  function buildTabs(){
+    instTabs.innerHTML = "";
+    INSTRUMENTS.forEach(function(inst, i){
+      var b = document.createElement("button");
+      b.className = "tab"; b.type = "button";
+      b.setAttribute("aria-pressed", i===state.inst ? "true":"false");
+      b.innerHTML = inst.label + ' <span class="sc">'+inst.sc+'</span>';
+      b.addEventListener("click", function(){ state.inst=i; state.preset=0; state.string=0; render(); });
+      instTabs.appendChild(b);
+    });
+  }
+
+  function buildPresets(){
+    var inst = INSTRUMENTS[state.inst];
+    presetList.innerHTML = "";
+    inst.tunings.forEach(function(t, i){
+      var b = document.createElement("button");
+      b.className = "preset"; b.type = "button";
+      b.setAttribute("aria-pressed", i===state.preset ? "true":"false");
+      b.textContent = t.name;
+      b.addEventListener("click", function(){ state.preset=i; state.string=0; render(); });
+      presetList.appendChild(b);
+    });
+    if(inst.pro){
+      var lock = document.createElement("button");
+      lock.className = "preset locked"; lock.type = "button"; lock.disabled = true;
+      lock.setAttribute("aria-label","Custom tunings are a Retune Pro feature");
+      lock.textContent = "+ Custom";
+      presetList.appendChild(lock);
+    }
+  }
+
+  function buildStrings(){
+    var t = INSTRUMENTS[state.inst].tunings[state.preset];
+    stringRow.innerHTML = "";
+    t.midis.forEach(function(m, i){
+      var b = document.createElement("button");
+      b.className = "string"; b.type = "button";
+      b.setAttribute("aria-pressed", i===state.string ? "true":"false");
+      b.textContent = noteName(m);
+      b.addEventListener("click", function(){ state.string=i; playString(); });
+      stringRow.appendChild(b);
+    });
+  }
+
+  function setNeedle(pct, off){
+    needle.style.left = pct + "%";
+    needle.classList.toggle("off", !!off);
+  }
+
+  function showInTune(midi){
+    var p = parts(midi);
+    tunerNote.innerHTML = p.n + "<sub>" + p.o + "</sub>";
+    tunerNote.classList.add("intune");
+    meter.classList.add("intune");
+    setNeedle(50, false);
+    readout.classList.add("intune");
+    readout.innerHTML = '<span class="chk">✓</span> In tune';
+  }
+
+  // Illustrates the app's behaviour: needle settles to centre and the string locks in.
+  function playString(){
+    if(settleTimer){ clearTimeout(settleTimer); }
+    var m = INSTRUMENTS[state.inst].tunings[state.preset].midis[state.string];
+    buildStrings();
+    if(reduce){ showInTune(m); return; }
+    var p = parts(m);
+    tunerNote.innerHTML = p.n + "<sub>" + p.o + "</sub>";
+    tunerNote.classList.remove("intune");
+    meter.classList.remove("intune");
+    readout.classList.remove("intune");
+    // start a touch flat, then settle to centre
+    setNeedle(31, true);
+    readout.textContent = "7¢ flat";
+    settleTimer = setTimeout(function(){
+      setNeedle(44, true); readout.textContent = "2¢ flat";
+      settleTimer = setTimeout(function(){ showInTune(m); }, 420);
+    }, 300);
+  }
+
+  function render(){
+    Array.prototype.forEach.call(instTabs.children, function(b,i){
+      b.setAttribute("aria-pressed", i===state.inst ? "true":"false");
+    });
+    buildPresets();
+    buildStrings();
+    playString();
+  }
+
+  buildTabs();
+  render();
+
+  // Reveal-on-scroll (progressive, respects reduced motion via CSS)
+  if("IntersectionObserver" in window && !reduce){
+    var els = document.querySelectorAll("section > .wrap > *");
+    els.forEach(function(el){ el.classList.add("reveal"); });
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { rootMargin:"0px 0px -8% 0px", threshold:0.05 });
+    els.forEach(function(el){ io.observe(el); });
+  }
+})();
+</script>
 </body>
 </html>
