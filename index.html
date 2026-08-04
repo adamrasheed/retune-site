@@ -45,14 +45,15 @@
 <!--
   ============================================================================
   LAUNCH STATE — single source of truth.
-  Retune 2 is not on the App Store yet, so this is set to false. When Retune 2
-  ships, change the ONE value below to true. Everything else (eyebrow copy,
-  "coming soon" notes, CTA labels) reacts automatically. No other edits needed.
+  Retune 2 went live on the App Store 2026-07-27, so this is true. Everything
+  else (eyebrow copy, "coming soon" notes, CTA labels) reacts automatically.
+  This flag is the site's only launch switch: if a future version ships and the
+  page still reads "coming soon", this is what was missed.
   ============================================================================
 -->
 <script>
   var RETUNE = {
-    V2_LIVE: false,
+    V2_LIVE: true,
     APP_STORE_URL: "https://apps.apple.com/us/app/retune-guitar-tuner/id6789782801"
   };
   document.documentElement.dataset.v2live = RETUNE.V2_LIVE ? "true" : "false";
@@ -495,7 +496,8 @@
       </div>
     </div>
     <div class="pro-note"><span class="tag">Retune Pro</span>
-      <span><b>Bass, ukulele and 7-string</b> are part of the one-time unlock. Guitar is free.</span></div>
+      <span><b>The one-time unlock is the tuning editor</b>, and the editor covers every instrument
+        here: 6- and 7-string guitar, bass and ukulele. The nine built-in guitar tunings are free.</span></div>
   </div>
 </section>
 
@@ -605,11 +607,11 @@
       <div>
         <h2 class="sec-head" id="new-h">The preset tuner grew up.</h2>
         <p class="sec-sub">Retune started as a guitar tuner built around presets. Version 2 keeps that
-          idea and opens it up: your own tunings, more instruments, and a metronome to practice
-          against, all in the same restrained interface.</p>
+          idea and opens it up: a tuning editor of your own, the instruments it reaches, and a
+          metronome to practice against, all in the same restrained interface.</p>
         <div class="pro-note"><span class="tag">Retune Pro</span>
-          <span>Custom tunings, extra instruments and the metronome unlock together, once. <b>No
-            subscription.</b> The guitar tuner stays free.</span></div>
+          <span>One unlock: <b>the tuning editor</b>, the metronome, and iCloud sync for the tunings
+            you build. <b>No subscription.</b> The guitar tuner stays free.</span></div>
 
         <div class="newshot">
           <div class="device-frame" style="max-width:210px; margin:0">
@@ -624,10 +626,12 @@
       <ul class="changelog">
         <li><span class="mark">Pro</span><div><div class="ct">Create and save custom tunings</div>
           <div class="cd">Build your own, name them, and edit, duplicate or reorder them any time.</div></div></li>
-        <li><span class="mark">Pro</span><div><div class="ct">Tune bass, ukulele and 7-string</div>
-          <div class="cd">Three more instruments, each with its standard tuning and the same tracking.</div></div></li>
+        <li><span class="mark">Pro</span><div><div class="ct">The editor covers bass, ukulele and 7-string</div>
+          <div class="cd">Build a tuning for any of them, each starting from its standard tuning, with the same tracking as guitar.</div></div></li>
         <li><span class="mark">Pro</span><div><div class="ct">A built-in metronome</div>
           <div class="cd">A steady, audio-clock click with tap tempo and time signatures from 2/4 to 7/8.</div></div></li>
+        <li><span class="mark">Pro</span><div><div class="ct">iCloud sync for your tunings</div>
+          <div class="cd">The tunings you build follow you to the other devices on your iCloud account.</div></div></li>
         <li><span class="mark free">Free</span><div><div class="ct">A redesigned tuning experience</div>
           <div class="cd">Clearer string targeting, a calmer meter, and a smoother move between tunings.</div></div></li>
         <li><span class="mark free">Free</span><div><div class="ct">Chromatic mode and A4 calibration</div>
@@ -647,7 +651,7 @@
       <span class="live-only">Retune&nbsp;2 · out now</span></span>
     <h2 id="final-h" style="margin-top:18px">Open it and tune.</h2>
     <p class="pre-only">Get the tuner free today. Retune&nbsp;2 arrives as a free update.</p>
-    <p class="live-only">Free on the App Store. Custom tunings, more instruments and the metronome
+    <p class="live-only">Free on the App Store. The tuning editor, the metronome and iCloud sync
       unlock once, with no subscription.</p>
     <div class="cta">
       <a class="store-badge" href="https://apps.apple.com/us/app/retune-guitar-tuner/id6789782801" data-cta="final">

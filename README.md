@@ -15,26 +15,29 @@ Every product claim on the site was verified against the app source in
 
 ### Launch state (important)
 
-Retune 2 is **not yet on the App Store**, so the site ships in a **pre-launch** state. There is a
+Retune 2 went live on the App Store **2026-07-27**, so `V2_LIVE` is now `true`. There is a
 single source of truth near the top of `index.html`:
 
 ```html
 <script>
   var RETUNE = {
-    V2_LIVE: false,               // ← flip to true the day Retune 2 ships
+    V2_LIVE: true,
     APP_STORE_URL: "https://apps.apple.com/us/app/retune-guitar-tuner/id6789782801"
   };
   document.documentElement.dataset.v2live = RETUNE.V2_LIVE ? "true" : "false";
 </script>
 ```
 
-- `V2_LIVE: false` (current): eyebrow reads "Retune 2 · Coming soon", the hero notes the tuner is
-  free today and V2 lands as a free update, and no "Get V2" language appears. The App Store badge
-  still points to the live app.
-- `V2_LIVE: true`: V2 messaging becomes primary ("New · Retune 2", "out now").
+- `V2_LIVE: true` (current): V2 messaging is primary ("New · Retune 2", "out now").
+- `V2_LIVE: false`: eyebrow reads "Retune 2 · Coming soon", the hero notes the tuner is free today
+  and V2 lands as a free update. The App Store badge points at the live app either way.
 
 Copy for both states lives in the DOM behind `.pre-only` / `.live-only` classes; the attribute above
 toggles which shows. **Flip the one boolean, nothing else.**
+
+The flag sat at `false` for a week after 2.0 shipped, so the page told visitors a released version
+was "coming soon". If a future version ships behind a flag like this, flipping it is part of
+shipping, not a follow-up.
 
 If the App Store listing is renamed for V2 (the keyword plan proposes
 "Retune - Guitar & Bass Tuner"), update the `<title>`, the badge `alt` text, and the schema.org
@@ -42,10 +45,24 @@ If the App Store listing is renamed for V2 (the keyword plan proposes
 
 ## Pricing / Pro framing
 
-The app is a free download. **Retune Pro** is a one-time unlock (no subscription) covering custom
-tunings, bass/ukulele/7-string, and the metronome. Guitar tuning and the nine built-in tunings are
-free. The site states this plainly (no pricing table) — see the `.pro-note` blocks and the What's New
-changelog `Pro`/`Free` tags.
+The app is a free download. **Retune Pro** is a one-time unlock (no subscription) covering the
+**tuning editor**, the metronome, and iCloud sync. The site states this plainly (no pricing table).
+See the `.pro-note` blocks and the What's New changelog `Pro`/`Free` tags.
+
+**Pro grants a tool, never content.** Write it as "Pro unlocks the editor, and the editor covers
+bass, ukulele and 7-string", not as "Pro gets you extra instruments". The distinction is not
+pedantry: the free tier is exactly `BuiltInPresets.all` in `../preset-tuner/`, so what a free user
+can tune changes whenever that list changes, and copy written as a content bundle goes stale
+silently. This has now gone wrong three times across the App Store listing and this site.
+
+Before writing or editing any Pro or free-tier claim here, read `BuiltInPresets.all` and count.
+
+**Match the version that is live, not the version in the app repo.** `main` in `../preset-tuner/`
+is ahead of the App Store: it holds eleven built-ins (nine guitar, plus standard bass and standard
+ukulele, added in 2.1), while the live listing is 2.0, where bass and ukulele are reachable only
+through the Pro editor. The site describes 2.0 until 2.1 is approved. Copy that runs ahead of the
+binary is the same failure as copy that lags it: it sends people to a free download that cannot do
+what the page promised.
 
 ## Assets
 
