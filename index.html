@@ -57,6 +57,15 @@
     APP_STORE_URL: "https://apps.apple.com/us/app/retune-guitar-tuner/id6789782801"
   };
   document.documentElement.dataset.v2live = RETUNE.V2_LIVE ? "true" : "false";
+  // Every App Store href is also written into the markup, so the links work with
+  // JS off. This syncs them to the constant above, which was otherwise decorative:
+  // without it, changing the URL means finding and editing each link by hand.
+  // Selecting on the href, not on [data-cta]: the header's data-cta link is the
+  // in-page "#download" anchor, and rewriting it would break the scroll to the CTA.
+  document.addEventListener("DOMContentLoaded", function(){
+    var links = document.querySelectorAll('a[href*="apps.apple.com"]');
+    for (var i = 0; i < links.length; i++) links[i].href = RETUNE.APP_STORE_URL;
+  });
 </script>
 
 <style>
@@ -771,6 +780,11 @@
     t.midis.forEach(function(m, i){
       var b = document.createElement("button");
       b.className = "string"; b.type = "button";
+      // The preview is aria-hidden (it is a simulated readout, not a real tuner),
+      // so its buttons must not be focusable: a focusable node inside an
+      // aria-hidden subtree produces an invalid accessibility tree. The real
+      // controls for this section are the instrument and tuning groups beside it.
+      b.tabIndex = -1;
       b.setAttribute("aria-pressed", i===state.string ? "true":"false");
       b.textContent = noteName(m);
       b.addEventListener("click", function(){ state.string=i; playString(); });
