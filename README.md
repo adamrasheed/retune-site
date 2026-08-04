@@ -39,9 +39,9 @@ The flag sat at `false` for a week after 2.0 shipped, so the page told visitors 
 was "coming soon". If a future version ships behind a flag like this, flipping it is part of
 shipping, not a follow-up.
 
-If the App Store listing is renamed for V2 (the keyword plan proposes
-"Retune - Guitar & Bass Tuner"), update the `<title>`, the badge `alt` text, and the schema.org
-`name` — the URL/app-id stays the same.
+The App Store listing is renamed to **"Retune - Guitar & Bass Tuner"** in app version 2.1, so the
+`<title>`, the badge `alt` text, the schema.org `name`, and the OG/Twitter titles now lead with
+guitar and bass. The URL and app-id are unchanged.
 
 ## Pricing / Pro framing
 
@@ -49,20 +49,21 @@ The app is a free download. **Retune Pro** is a one-time unlock (no subscription
 **tuning editor**, the metronome, and iCloud sync. The site states this plainly (no pricing table).
 See the `.pro-note` blocks and the What's New changelog `Pro`/`Free` tags.
 
-**Pro grants a tool, never content.** Write it as "Pro unlocks the editor, and the editor covers
-bass, ukulele and 7-string", not as "Pro gets you extra instruments". The distinction is not
-pedantry: the free tier is exactly `BuiltInPresets.all` in `../preset-tuner/`, so what a free user
-can tune changes whenever that list changes, and copy written as a content bundle goes stale
-silently. This has now gone wrong three times across the App Store listing and this site.
+**Pro grants a tool, never content.** Write it as "Pro unlocks the editor, and the editor builds
+tunings of your own", not as "Pro gets you extra instruments". The distinction is not pedantry:
+the free tier is exactly `BuiltInPresets.all` in `../preset-tuner/`, so what a free user can tune
+changes whenever that list changes, and copy written as a content bundle goes stale silently. This
+has now gone wrong three times across the App Store listing and this site.
 
-Before writing or editing any Pro or free-tier claim here, read `BuiltInPresets.all` and count.
+Before writing or editing any Pro or free-tier claim here, read `BuiltInPresets.all` and count. As
+of app **2.1** it holds eleven presets: nine guitar tunings, plus standard bass and standard
+ukulele. **7-string is deliberately Pro-only** and is asserted as such by
+`BuiltInPresetsTests.testSevenStringIsDeliberatelyProOnly`.
 
-**Match the version that is live, not the version in the app repo.** `main` in `../preset-tuner/`
-is ahead of the App Store: it holds eleven built-ins (nine guitar, plus standard bass and standard
-ukulele, added in 2.1), while the live listing is 2.0, where bass and ukulele are reachable only
-through the Pro editor. The site describes 2.0 until 2.1 is approved. Copy that runs ahead of the
-binary is the same failure as copy that lags it: it sends people to a free download that cannot do
-what the page promised.
+**Match the version that is live, not the version in the app repo.** These are not always the same
+thing, and copy that runs ahead of the binary is the same failure as copy that lags it: it sends
+people to a free download that cannot do what the page promised. The bass/ukulele copy on this
+site was written to land only once 2.1 was approved, for exactly that reason.
 
 ## Assets
 
